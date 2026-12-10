@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Solicitud de soporte · Sistemas</title>
+  <meta name="description" content="Mesa de ayuda de Sistemas · Grupo Diosmar">
+  <meta name="theme-color" content="#263d8c">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Soporte TI">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <style>
+    html, body { margin: 0; height: 100%; background: #f2f4f9; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; color: #1f2a44; }
+    iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #f2f4f9; }
+    .fallback { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 14px; padding: 24px; text-align: center; }
+    .spin { width: 40px; height: 40px; border: 4px solid #d3d9ec; border-top-color: #263d8c; border-radius: 50%;
+      animation: s .8s linear infinite; }
+    @keyframes s { to { transform: rotate(360deg); } }
+    .fallback a { color: #263d8c; font-weight: 600; }
+    .fallback p { margin: 0; font-size: 14px; color: #5b6478; }
+  </style>
+</head>
+<body>
+  <!-- Se ve mientras carga; el formulario la tapa al cargar. -->
+  <div class="fallback">
+    <div class="spin"></div>
+    <p>Cargando el formulario de soporte…</p>
+    <p>Si no aparece, <a id="direct" href="#" target="_top">ábralo aquí</a>.</p>
+  </div>
+  <iframe id="app" title="Solicitud de soporte" allow="camera; clipboard-write"></iframe>
+  <script>
+    // Formulario público de GDS - Tickets (Apps Script). Al publicar una nueva versión, el link no cambia.
+    var FORM_URL = 'https://script.google.com/macros/s/AKfycbz5Uboj30KemKAyA70cyCO5EZGF3vpSpvTMlkeEdnHClFHPAFdWbo8R1JYb6lpOEY7iqg/exec?p=solicitud';
+    document.getElementById('direct').href = FORM_URL;
+    document.getElementById('app').src = FORM_URL;
+  </script>
+</body>
+</html>
